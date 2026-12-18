@@ -1,0 +1,12 @@
+Stockfish.js 19.0.2 — Stockfish 19, lite single-threaded WebAssembly
+Copyright and credits are included in the engine and source archive.
+License: GNU General Public License version 3. See COPYING.txt.
+
+The matching source archive and the lite NNUE network are provided in source/.
+Upstream source: https://github.com/nmrugg/stockfish.js/tree/v19.0.2
+Stockfish: https://github.com/official-stockfish/Stockfish
+Network: https://tests.stockfishchess.org/nns?network_name=nn-61e7af4bb97d
+
+The archive contains the build scripts and source. Place the NNUE file in the
+extracted src/ directory. Build instructions and the Emscripten version are in
+the archive's README.md and build.js. The included engine files are unmodified.

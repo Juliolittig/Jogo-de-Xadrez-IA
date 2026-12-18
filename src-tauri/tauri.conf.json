@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Xadrez 3D",
+  "version": "2.2.1",
+  "identifier": "br.estudiodexadrez.xadrez3d",
+  "build": {
+    "beforeDevCommand": "npm run dev -- --host 127.0.0.1 --port 5173 --strictPort",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Xadrez 3D · Estúdio de Xadrez",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 720,
+        "minHeight": 520
+      }
+    ],
+    "withGlobalTauri": true
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb",
+      "appimage"
+    ],
+    "category": "Game",
+    "shortDescription": "Xadrez 3D com adversário e treinamento",
+    "longDescription": "Jogo de xadrez tridimensional com Stockfish local, análise de partidas, treinamento e áudio.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../public/engine/COPYING.txt": "engine-license/COPYING.txt",
+      "../public/engine/NOTICE.txt": "engine-license/NOTICE.txt",
+      "../public/engine/source/stockfish-js-19.0.2.tar.gz": "engine-license/source/stockfish-js-19.0.2.tar.gz",
+      "../public/engine/source/nn-61e7af4bb97d.nnue": "engine-license/source/nn-61e7af4bb97d.nnue"
+    },
+    "linux": {
+      "deb": {
+        "depends": [
+          "libpulse0"
+        ]
+      }
+    }
+  }
+}

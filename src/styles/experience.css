@@ -1,0 +1,87 @@
+.menu-header-actions, .training-header, .training-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.menu-header-actions { flex-wrap: wrap; justify-content: flex-end; }
+.menu-header-actions button { font-size: 0.85rem; }
+.training-dialog { width: min(95vw, 980px); max-height: 92dvh; overflow: auto; }
+.training-header { justify-content: space-between; }
+.training-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(220px, 1fr); gap: 1rem; }
+.training-stage {
+  min-height: 390px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #48656c;
+  border-radius: 0.8rem;
+  background: radial-gradient(ellipse at center, #377780, #102b36 75%);
+}
+.training-stage canvas[hidden] { display: none; }
+#training-fallback { padding: 1rem; }
+.training-panel { padding: 0.6rem 0.3rem; }
+.training-panel h3, .evaluation-section h3 { margin: 0 0 0.4rem; font: 400 1.25rem Georgia, serif; color: #e1c783; }
+.training-actions { flex-wrap: wrap; }
+.training-lesson { color: #d6c391; line-height: 1.5; }
+.training-lesson:empty { display: none; }
+.evaluation-section { margin: 1rem 0; padding: 0.8rem; border: 1px solid #48656c; border-radius: 0.75rem; }
+.evaluation-section .muted { font-size: 0.8rem; }
+#evaluation-chart svg { display: block; width: 100%; height: auto; }
+#evaluation-chart input[type="range"], #experience-dialog input[type="range"] { width: 100%; padding: 0; accent-color: #cbb98a; }
+.chart-position { color: #d6c391; font-size: 0.85rem; margin: 0.3rem 0 0.6rem; }
+#experience-test { margin-top: 0.6rem; }
+#experience-close { margin-top: 0.6rem; }
+@media (max-width: 700px) {
+  .training-layout { grid-template-columns: 1fr; }
+  .training-stage { min-height: 290px; height: 42vh; }
+  .menu-header { flex-wrap: wrap; }
+  .header-actions { flex-wrap: wrap; }
+}
+.evaluation-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw-evaluation 650ms ease-out both;
+}
+dialog[open] { animation: dialog-appear 180ms ease-out; }
+@keyframes draw-evaluation { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes dialog-appear {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .evaluation-line, dialog[open] { animation: none; }
+}
+.training-filters { display: grid; grid-template-columns: minmax(120px, 0.7fr) minmax(160px, 1.3fr); gap: 0.7rem; }
+#training-progress { width: 100%; accent-color: #83c9bb; margin-bottom: 0.7rem; }
+.training-think { color: #b1c8ca; font-size: 0.85rem; line-height: 1.45; margin-bottom: 1rem; }
+.training-think summary { cursor: pointer; }
+.training-think ol { padding-left: 1.3rem; }
+@media (max-width: 460px) {
+  .training-filters { grid-template-columns: 1fr; gap: 0; }
+}
+#audio-status { min-height: 1.2em; margin: 0.4rem 0; }
+.effect-preview {
+  position: relative;
+  width: 3.5rem;
+  height: 2rem;
+  margin-top: 0.7rem;
+  border-radius: 0.4rem;
+  background: #284d54;
+  overflow: hidden;
+}
+.effect-preview span {
+  position: absolute;
+  inset: 0.25rem 0.9rem;
+  border: 2px solid #ffdc87;
+  border-radius: 50%;
+  opacity: 0;
+}
+.effect-preview.show-effect span { animation: effect-demo 850ms ease-out; }
+@keyframes effect-demo {
+  0% { opacity: 1; transform: scale(0.8); }
+  65% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .effect-preview.show-effect span { animation: effect-static 850ms; }
+  @keyframes effect-static { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+}

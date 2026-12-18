@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vite/
+*.log
+
+# Tauri
+src-tauri/target/
+src-tauri/gen/
+
+# Pacotes de distribuição e cópias históricas
+release/
+CODIGO-*.txt
